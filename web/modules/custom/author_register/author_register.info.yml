@@ -1,0 +1,7 @@
+name: 'Author Register'
+type: module
+description: 'Handles Become an Author form submissions and creates blocked users.'
+core_version_requirement: ^10
+package: Custom
+dependencies:
+  - drupal:webform

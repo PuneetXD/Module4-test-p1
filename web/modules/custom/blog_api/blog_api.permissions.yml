@@ -1,0 +1,3 @@
+access blog api:
+  title: 'Access Blog API'
+  description: 'Allows access to /api/blogs endpoint.'
