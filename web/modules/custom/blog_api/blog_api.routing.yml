@@ -1,0 +1,7 @@
+blog_api.blogs:
+  path: '/api/blogs'
+  defaults:
+    _controller: '\Drupal\blog_api\Controller\BlogApiController::list'
+    _title: 'Blog API'
+  requirements:
+    _permission: 'access blog api'

@@ -1,0 +1,40 @@
+<?php
+
+/**
+ * @file
+ * Hooks for Author Register module.
+ */
+
+use Drupal\user\Entity\User;
+
+/**
+ * Implements hook_webform_submission_insert().
+ * Creates a blocked user when Become an Author form is submitted.
+ */
+function author_register_webform_submission_insert(\Drupal\webform\WebformSubmissionInterface $submission) {
+  if ($submission->getWebform()->id() === 'become_an_author') {
+    $data = $submission->getData();
+    $email = $data['email'] ?? NULL;
+    $name = $data['full_name'] ?? 'Anonymous';
+    $pass = $data['password'] ?? 'changeme123';
+    $role_choice = $data['role_choice'] ?? 'guest';
+
+    if ($email) {
+      $user = User::create();
+      $user->setPassword($pass);
+      $user->enforceIsNew();
+      $user->setEmail($email);
+      $user->setUsername($name);
+      $user->block();
+
+      // Assign role based on choice
+      if ($role_choice === 'blogger') {
+        $user->addRole('blogger');
+      } else {
+        $user->addRole('guest_blogger');
+      }
+
+      $user->save();
+    }
+  }
+}
