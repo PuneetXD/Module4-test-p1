@@ -1,0 +1,5 @@
+name: 'Readless Fix'
+type: module
+description: 'Provides JSON API for Blogs with optional filters.'
+core_version_requirement: ^10
+package: Custom
